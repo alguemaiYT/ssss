@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - TRIF 2025</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="menu-backdrop"></div>
+    <header>
+      <button
+        id="hamburger"
+        aria-label="Abrir menu"
+        class="hamburger"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <h1>Sistema TRIF 2025</h1>
+      <div class="user-info">
+        <span id="userName" class="user-badge"></span>
+        <button
+          id="btnLogout"
+          class="btn-danger"
+          style="padding: 8px 16px; font-size: 13px"
+        >
+          Sair
+        </button>
+      </div>
+    </header>
+    <div class="app-wrap">
+      <nav id="menu">
+        <button id="btnDashboard">Dashboard</button>
+        <button id="btnCombate">Controle de Combate</button>
+        <button id="btnTabela">Tabela de Dano</button>
+        <button id="btnRanking">Ranking</button>
+        <button id="btnInspecao">Inspecao</button>
+        <button id="btnRelatorios">Relatorios</button>
+      </nav>
+      <main id="content"></main>
+    </div>
+    <script src="/api.js"></script>
+    <script src="/auth.js"></script>
+    <script src="/data.js"></script>
+    <script src="/utils.js"></script>
+    <script src="/dashboard.js"></script>
+    <script src="/shared.js"></script>
+    <script src="/combate-staff.js"></script>
+    <script>
+      if (!authService.requireAuth(["admin"])) {
+      } else {
+        var session = authService.getSession();
+        document.getElementById("userName").textContent = session.name;
+        document.getElementById("btnLogout").onclick = function () {
+          authService.logout();
+        };
+        menuManager.init();
+        menuManager.setupNavigation({
+          btnDashboard: function () {
+            Dashboard.render();
+          },
+          btnCombate: function () {
+            CombateStaff.render();
+          },
+          btnTabela: function () {
+            TabelaDano.render();
+          },
+          btnRanking: function () {
+            Ranking.render();
+          },
+          btnInspecao: function () {
+            Inspecao.render();
+          },
+          btnRelatorios: function () {
+            Relatorios.render();
+          },
+        });
+        Dashboard.render();
+        menuManager.setActive("btnDashboard");
+      }
+    </script>
+  </body>
+</html>
